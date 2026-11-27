@@ -1,1 +1,856 @@
-<!DOCTYPE/<html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5865e9">
+<title>LifePing</title>
+
+<style>
+:root {
+  --blue:#5865e9;
+  --blue2:#7b83f5;
+  --bg:#f5f6ff;
+  --text:#20243c;
+  --muted:#777d91;
+  --card:#ffffff;
+  --border:#e6e8f2;
+  --green:#159c75;
+  --red:#df5b70;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+}
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+header {
+  padding:22px 20px 12px;
+  max-width:800px;
+  margin:auto;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:23px;
+  font-weight:800;
+}
+.logo {
+  background:var(--blue);
+  color:white;
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  font-size:25px;
+}
+h1 {
+  font-size:27px;
+  line-height:1.25;
+  margin:24px 0 6px;
+}
+.date { color:var(--muted); }
+main {
+  max-width:800px;
+  margin:auto;
+  padding:10px 18px 110px;
+}
+.progress {
+  background:linear-gradient(130deg,var(--blue),var(--blue2));
+  color:white;
+  border-radius:25px;
+  padding:23px;
+  margin:20px 0 25px;
+}
+.progress-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:14px;
+}
+.big {
+  font-size:43px;
+  font-weight:800;
+  margin-top:18px;
+}
+.big small { font-size:17px; }
+.track {
+  height:9px;
+  border-radius:10px;
+  background:#ffffff50;
+  overflow:hidden;
+  margin-top:18px;
+}
+.track div {
+  height:100%;
+  background:white;
+  border-radius:10px;
+  width:0%;
+  transition:width .3s;
+}
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:20px 3px 14px;
+}
+.section-title h2 { font-size:20px; margin:0; }
+.linkbtn {
+  background:none;
+  border:none;
+  color:var(--blue);
+  font-weight:700;
+}
+.filters {
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding-bottom:8px;
+}
+.chip {
+  background:white;
+  border:1px solid var(--border);
+  padding:9px 15px;
+  border-radius:30px;
+  white-space:nowrap;
+  color:var(--muted);
+}
+.chip.active {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+.list { display:grid; gap:12px; }
+.item {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:16px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.check {
+  width:25px;
+  height:25px;
+  border:2px solid #d4d7e5;
+  border-radius:50%;
+  flex-shrink:0;
+  background:white;
+  margin-top:2px;
+  color:white;
+}
+.check.done {
+  background:var(--green);
+  border-color:var(--green);
+}
+.item-content { flex:1; min-width:0; }
+.item-title {
+  font-weight:750;
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+.item.completed .item-title {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  align-items:center;
+  margin-top:8px;
+  font-size:13px;
+  color:var(--muted);
+}
+.tag {
+  background:#f0f1f8;
+  padding:4px 9px;
+  border-radius:9px;
+}
+.high { color:var(--red); font-weight:700; }
+.desc { color:var(--muted); margin-top:8px; font-size:14px; }
+.actions { display:flex; gap:5px; }
+.iconbtn {
+  background:#f6f7fb;
+  border:0;
+  border-radius:11px;
+  padding:9px;
+  color:var(--muted);
+}
+.empty {
+  background:white;
+  border:1px dashed #dfe1ed;
+  border-radius:22px;
+  text-align:center;
+  padding:38px 18px;
+  color:var(--muted);
+}
+.empty .emoji { font-size:38px; }
+.empty h3 { color:var(--text); margin:10px 0; }
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:8px 4px env(safe-area-inset-bottom,8px);
+  z-index:5;
+}
+.navbtn {
+  border:0;
+  background:none;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:12px;
+  min-width:55px;
+  padding:5px;
+}
+.navbtn.active { color:var(--blue); font-weight:700; }
+.navbtn .symbol { font-size:22px; }
+.navbtn.add {
+  background:var(--blue);
+  color:white;
+  width:62px;
+  height:53px;
+  border-radius:18px;
+  font-size:24px;
+  margin-top:-17px;
+  box-shadow:0 5px 15px #5865e940;
+}
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0007;
+  z-index:10;
+  align-items:flex-end;
+  justify-content:center;
+}
+.overlay.show { display:flex; }
+.modal {
+  background:white;
+  width:100%;
+  max-width:600px;
+  max-height:92vh;
+  overflow:auto;
+  border-radius:25px 25px 0 0;
+  padding:22px;
+}
+.modal h2 { margin:0 0 18px; }
+.field { margin-bottom:14px; }
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.field input,.field select,.field textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  background:white;
+  color:var(--text);
+}
+.row { display:flex; gap:12px; }
+.row>* { flex:1; min-width:0; }
+.primary {
+  width:100%;
+  border:0;
+  border-radius:14px;
+  background:var(--blue);
+  color:white;
+  font-weight:750;
+  padding:14px;
+}
+.secondary {
+  width:100%;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:14px;
+  padding:13px;
+  margin-top:9px;
+}
+.settings-card {
+  background:white;
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:20px;
+  margin-bottom:14px;
+}
+.notice {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+.toast {
+  position:fixed;
+  bottom:100px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#24263b;
+  color:white;
+  padding:12px 18px;
+  border-radius:13px;
+  z-index:20;
+  display:none;
+  max-width:90%;
+}
+.toast.show { display:block; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <span>LifePing <small style="color:#8990a8;font-size:13px">v3</small></span>
+  </div>
+  <h1>Life gets busy.<br>LifePing remembers.</h1>
+  <div class="date" id="dateLabel"></div>
+</header>
+
+<main id="app"></main>
+
+<nav>
+  <button class="navbtn active" onclick="setPage('today')">
+    <span class="symbol">⌂</span>Today
+  </button>
+  <button class="navbtn" onclick="setPage('upcoming')">
+    <span class="symbol">▦</span>Upcoming
+  </button>
+  <button class="navbtn add" onclick="openForm()">＋</button>
+  <button class="navbtn" onclick="setPage('completed')">
+    <span class="symbol">✓</span>Completed
+  </button>
+  <button class="navbtn" onclick="setPage('settings')">
+    <span class="symbol">⚙</span>Settings
+  </button>
+</nav>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeForm()">
+  <div class="modal">
+    <h2 id="formHeading">New reminder</h2>
+    <form id="reminderForm">
+      <input type="hidden" id="editId">
+
+      <div class="field">
+        <label>What do you need to remember?</label>
+        <input id="title" required maxlength="100" placeholder="e.g. Buy electricity units">
+      </div>
+
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <div class="field">
+        <label>Time</label>
+        <input type="time" id="time" value="09:00">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Category</label>
+          <select id="category">
+            <option>Personal</option>
+            <option>Bills</option>
+            <option>Work</option>
+            <option>Family</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Priority</label>
+          <select id="priority">
+            <option>Normal</option>
+            <option>High</option>
+            <option>Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Repeat</label>
+        <select id="repeat">
+          <option value="none">Does not repeat</option>
+          <option value="daily">Every day</option>
+          <option value="weekly">Every week</option>
+          <option value="monthly">Every month</option>
+          <option value="yearly">Every year</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Notes (optional)</label>
+        <textarea id="notes" rows="2" maxlength="300" placeholder="Additional details..."></textarea>
+      </div>
+
+      <button class="primary" type="submit">Save reminder</button>
+      <button class="secondary" type="button" onclick="closeForm()">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "lifeping_v3_data";
+
+let reminders = [];
+let history = [];
+let page = "today";
+let filter = "All";
+let alerted = {};
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    reminders = saved.reminders || [];
+    history = saved.history || [];
+  } catch(e) {
+    reminders = [];
+    history = [];
+  }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    reminders, history
+  }));
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function localDate(d=new Date()) {
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+
+function today() { return localDate(); }
+
+function niceDate(value) {
+  if(!value) return "";
+  const d=new Date(value+"T12:00:00");
+  return d.toLocaleDateString(undefined,{
+    day:"numeric",month:"short",year:"numeric"
+  });
+}
+
+document.getElementById("dateLabel").textContent =
+new Date().toLocaleDateString(undefined,{
+  weekday:"long",year:"numeric",month:"long",day:"numeric"
+});
+
+function toast(message) {
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2800);
+}
+
+function setPage(p) {
+  page=p;
+  render();
+  document.querySelectorAll(".navbtn").forEach((b,i)=>{
+    b.classList.remove("active");
+  });
+  const map={today:0,upcoming:1,completed:3,settings:4};
+  document.querySelectorAll(".navbtn")[map[p]].classList.add("active");
+}
+
+function openForm(id=null) {
+  document.getElementById("reminderForm").reset();
+  document.getElementById("editId").value="";
+  document.getElementById("date").value=today();
+  document.getElementById("time").value="09:00";
+  document.getElementById("formHeading").textContent="New reminder";
+
+  if(id) {
+    const r=reminders.find(x=>x.id===id);
+    if(!r) return;
+    document.getElementById("editId").value=id;
+    document.getElementById("title").value=r.title;
+    document.getElementById("date").value=r.date;
+    document.getElementById("time").value=r.time||"09:00";
+    document.getElementById("category").value=r.category||"Personal";
+    document.getElementById("priority").value=r.priority||"Normal";
+    document.getElementById("repeat").value=r.repeat||"none";
+    document.getElementById("notes").value=r.notes||"";
+    document.getElementById("formHeading").textContent="Edit reminder";
+  }
+
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeForm() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+document.getElementById("reminderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const id=document.getElementById("editId").value;
+  const data={
+    title:document.getElementById("title").value.trim(),
+    date:document.getElementById("date").value,
+    time:document.getElementById("time").value,
+    category:document.getElementById("category").value,
+    priority:document.getElementById("priority").value,
+    repeat:document.getElementById("repeat").value,
+    notes:document.getElementById("notes").value.trim()
+  };
+
+  if(!data.title || !data.date) return;
+
+  if(id) {
+    const index=reminders.findIndex(r=>r.id===id);
+    if(index>=0) reminders[index]={...reminders[index],...data};
+    toast("Reminder updated");
+  } else {
+    reminders.push({id:uid(),...data,created:Date.now()});
+    toast("Reminder saved!");
+  }
+
+  saveData();
+  closeForm();
+  render();
+});
+
+function nextDate(date,repeat) {
+  const d=new Date(date+"T12:00:00");
+  if(repeat==="daily") d.setDate(d.getDate()+1);
+  if(repeat==="weekly") d.setDate(d.getDate()+7);
+  if(repeat==="monthly") {
+    const day=d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth()+1);
+    const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+    d.setDate(Math.min(day,last));
+  }
+  if(repeat==="yearly") {
+    const month=d.getMonth(),day=d.getDate();
+    d.setFullYear(d.getFullYear()+1);
+    if(d.getMonth()!==month) d.setDate(0);
+  }
+  return localDate(d);
+}
+
+function completeReminder(id) {
+  const r=reminders.find(x=>x.id===id);
+  if(!r) return;
+
+  history.unshift({
+    ...r,
+    completedAt:Date.now(),
+    completedDate:today()
+  });
+
+  if(r.repeat && r.repeat!=="none") {
+    r.date=nextDate(r.date,r.repeat);
+    toast("Completed! Next reminder scheduled.");
+  } else {
+    reminders=reminders.filter(x=>x.id!==id);
+    toast("Reminder completed!");
+  }
+
+  saveData();
+  render();
+}
+
+function postpone(id,days) {
+  const r=reminders.find(x=>x.id===id);
+  if(!r) return;
+  const d=new Date(r.date+"T12:00:00");
+  d.setDate(d.getDate()+days);
+  r.date=localDate(d);
+  saveData();
+  render();
+  toast("Reminder postponed");
+}
+
+function deleteReminder(id) {
+  if(!confirm("Delete this reminder?")) return;
+  reminders=reminders.filter(r=>r.id!==id);
+  saveData();
+  render();
+}
+
+function restoreReminder(id) {
+  const i=history.findIndex(r=>r.id===id);
+  if(i<0) return;
+  const r=history.splice(i,1)[0];
+  reminders.push({...r,date:today()});
+  saveData();
+  render();
+  toast("Reminder restored");
+}
+
+function clearHistory() {
+  if(!confirm("Clear completed reminder history?")) return;
+  history=[];
+  saveData();
+  render();
+}
+
+function render() {
+  const app=document.getElementById("app");
+
+  const doneToday=history.filter(h=>h.completedDate===today()).length;
+  const todayItems=reminders.filter(r=>r.date===today());
+  const completedToday=doneToday;
+  const totalToday=todayItems.length+completedToday;
+  const percent=totalToday?Math.round(completedToday/totalToday*100):0;
+
+  let html=`
+    <section class="progress">
+      <div class="progress-top">
+        <span>Today's progress</span>
+        <span>${percent}% complete</span>
+      </div>
+      <div class="big">${todayItems.length}
+        <small>reminders left</small>
+      </div>
+      <div>${completedToday?
+        `You've completed ${completedToday} today. Keep going!`:
+        `Let's make today a productive day.`}
+      </div>
+      <div class="track"><div style="width:${percent}%"></div></div>
+    </section>
+  `;
+
+  if(page==="today" || page==="upcoming") {
+    html+=`
+      <div class="section-title">
+        <h2>${page==="today"?"Today's reminders":"Upcoming reminders"}</h2>
+        <button class="linkbtn" onclick="openForm()">+ Add new</button>
+      </div>
+      <div class="filters">
+        ${["All","High priority","Bills","Personal","Work","Family","Health","Other"]
+        .map(f=>`<button class="chip ${filter===f?"active":""}"
+        onclick="filter='${f}';render()">${f}</button>`).join("")}
+      </div>
+    `;
+
+    let items=reminders.filter(r=>
+      page==="today"?r.date===today():r.date>today()
+    );
+
+    if(filter==="High priority") items=items.filter(r=>r.priority==="High");
+    else if(filter!=="All") items=items.filter(r=>r.category===filter);
+
+    items.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+
+    html+=renderList(items);
+  }
+
+  if(page==="completed") {
+    html+=`
+      <div class="section-title">
+        <h2>Completed reminders</h2>
+        <button class="linkbtn" onclick="clearHistory()">Clear history</button>
+      </div>
+    `;
+    html+=renderList(history,true);
+  }
+
+  if(page==="settings") {
+    html+=`
+      <div class="section-title"><h2>Settings</h2></div>
+
+      <div class="settings-card">
+        <h3>🔔 Notifications</h3>
+        <p class="notice">
+          Notifications work best when LifePing is open.
+          Browser background alerts depend on your phone and browser.
+        </p>
+        <button class="primary" onclick="enableNotifications()">
+          Enable notifications
+        </button>
+        <button class="secondary" onclick="testNotification()">
+          Send test notification
+        </button>
+        <p id="permissionStatus" class="notice"></p>
+      </div>
+
+      <div class="settings-card">
+        <h3>💾 Your data</h3>
+        <p class="notice">
+          Reminders are saved on this device/browser.
+          Export backups regularly so you don't lose them.
+        </p>
+        <button class="primary" onclick="exportData()">Export backup</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">
+          Import backup
+        </button>
+        <input type="file" id="importFile" accept=".json"
+        style="display:none" onchange="importData(event)">
+      </div>
+
+      <div class="settings-card">
+        <h3>ℹ️ About LifePing</h3>
+        <p><b>LifePing V3</b></p>
+        <p class="notice">Life gets busy. LifePing remembers.</p>
+        <p class="notice">Version 3 • Your personal reminder assistant</p>
+      </div>
+    `;
+  }
+
+  app.innerHTML=html;
+  updatePermissionStatus();
+}
+
+function renderList(items,completed=false) {
+  if(!items.length) {
+    return `
+      <div class="empty">
+        <div class="emoji">${completed?"🌱":"🌿"}</div>
+        <h3>${completed?"Nothing completed yet":"Your day is clear!"}</h3>
+        <p>${completed?"Your completed reminders will appear here.":
+        "Add a reminder so LifePing can help you remember."}</p>
+        ${!completed?`<button class="primary" onclick="openForm()">＋ Create reminder</button>`:""}
+      </div>
+    `;
+  }
+
+  return `<div class="list">${items.map(r=>`
+    <div class="item ${completed?"completed":""}">
+      <button class="check ${completed?"done":""}"
+      onclick="${completed?`restoreReminder('${r.id}')`:`completeReminder('${r.id}')`}">
+      ${completed?"✓":""}</button>
+
+      <div class="item-content">
+        <div class="item-title">${escapeHTML(r.title)}</div>
+        <div class="meta">
+          <span>◷ ${escapeHTML(r.time||"09:00")}</span>
+          <span class="tag">${escapeHTML(r.category||"Personal")}</span>
+          ${r.priority==="High"?`<span class="high">● High</span>`:""}
+          ${r.repeat&&r.repeat!=="none"?`<span class="tag">↻ ${escapeHTML(r.repeat)}</span>`:""}
+          ${page==="upcoming"||completed?`<span>• ${niceDate(r.date)}</span>`:""}
+        </div>
+        ${r.notes?`<div class="desc">${escapeHTML(r.notes)}</div>`:""}
+        ${completed?`<div class="desc">Completed ${new Date(r.completedAt||Date.now()).toLocaleDateString()}</div>`:""}
+      </div>
+
+      ${!completed?`
+        <div class="actions">
+          <button class="iconbtn" onclick="openForm('${r.id}')" title="Edit">✎</button>
+          <button class="iconbtn" onclick="postpone('${r.id}',1)" title="Tomorrow">＋1</button>
+          <button class="iconbtn" onclick="deleteReminder('${r.id}')" title="Delete">×</button>
+        </div>`:""}
+    </div>
+  `).join("")}</div>`;
+}
+
+function escapeHTML(s) {
+  return String(s||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function exportData() {
+  const data={app:"LifePing",version:3,exported:new Date().toISOString(),reminders,history};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="LifePing-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Backup exported");
+}
+
+function importData(event) {
+  const file=event.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try {
+      const data=JSON.parse(reader.result);
+      if(!Array.isArray(data.reminders)) throw new Error();
+      if(!confirm("Import backup? This will replace your current reminders.")) return;
+      reminders=data.reminders;
+      history=data.history||[];
+      saveData();
+      render();
+      toast("Backup imported successfully");
+    } catch(e) {
+      alert("That file doesn't appear to be a valid LifePing backup.");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value="";
+}
+
+async function enableNotifications() {
+  if(!("Notification" in window)) {
+    alert("This browser does not support notifications.");
+    return;
+  }
+  const permission=await Notification.requestPermission();
+  updatePermissionStatus();
+  if(permission==="granted") toast("Notifications enabled!");
+  else toast("Notification permission was not granted.");
+}
+
+function testNotification() {
+  if(!("Notification" in window)) {
+    alert("Notifications are not supported by this browser.");
+    return;
+  }
+  if(Notification.permission!=="granted") {
+    enableNotifications();
+    return;
+  }
+  new Notification("LifePing test",{body:"Notifications are working!"});
+}
+
+function updatePermissionStatus() {
+  const el=document.getElementById("permissionStatus");
+  if(!el || !("Notification" in window)) return;
+  el.textContent="Permission: "+Notification.permission;
+}
+
+function checkDue() {
+  if(!("Notification" in window) || Notification.permission!=="granted") return;
+  const now=new Date();
+  reminders.forEach(r=>{
+    if(r.date!==today()) return;
+    if(!r.time) return;
+    const target=new Date(r.date+"T"+r.time);
+    const key=r.id+"-"+r.date+"-"+r.time;
+    if(now>=target && !alerted[key]) {
+      alerted[key]=true;
+      new Notification("LifePing reminder",{
+        body:r.title,
+        tag:key
+      });
+    }
+  });
+}
+
+loadData();
+render();
+setInterval(checkDue,30000);
+</script>
+</body>
+</html>
+
